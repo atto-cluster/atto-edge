@@ -1,0 +1,33 @@
+// atto-edge: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model; this file mirrors the same rules in Atto. The Atto
+// backend for this repo has not been verified yet, so every case here is
+// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
+// cases never count as passing.
+use namespace edge;
+
+// Positive: an offline buffer is bounded. A disconnected edge stores at
+// most its budget; overflow is dropped at the tail, never unbounded.
+pub fnc buffer_bounded(int used, int budget) -> bool {
+  return used <= budget;
+}
+
+// Positive: reconnect replays buffered work in order. The backlog is
+// drained oldest-first after the link returns.
+pub fnc replays_in_order(int drained_oldest_first) -> bool {
+  return drained_oldest_first == 1;
+}
+
+// Negative: a duplicate on reconnect is deduplicated. At-least-once
+// redelivery never double-applies.
+pub fnc dedupes(int already_applied) -> bool {
+  return already_applied == 1;
+}
+
+// Positive: degradation is explicit. A partial failure downgrades the
+// mode and says so; it never fails silently.
+pub fnc degrades_explicitly(int mode_recorded) -> bool {
+  return mode_recorded == 1;
+}
