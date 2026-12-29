@@ -3,3 +3,7 @@ name = "atto-edge"
 version = "0.1.0"
 edition = "2021"
 publish = false
+
+[dependencies]
+atto-ensemble = { git = "https://github.com/atto-cluster/atto-ensemble.git", rev = "a03fb71ae49c95b47856bbd763b2c6fdad503a1f" }
+
